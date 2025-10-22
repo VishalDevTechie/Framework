@@ -1,0 +1,76 @@
+[2025-10-15 15:59:27] 🚀 Starting macOS Development Environment Setup
+[2025-10-15 15:59:27] Configuration file: /Users/Shared/Scripts/Framework/config/mac_setup.properties
+[2025-10-15 15:59:27] Log file: logs/setup_20251015_155927.log
+[2025-10-15 15:59:27] Dry run: false
+[2025-10-15 15:59:27] Non-interactive: false
+
+[2025-10-15 16:00:07] Step 1: Clean and prepare /etc/profile
+[2025-10-15 16:00:07] Backing up /etc/profile to /etc/profile.backup.20251015_155927
+[2025-10-15 16:00:07] Cleaning /etc/profile...
+✅ Profile cleaned
+
+[2025-10-15 16:00:07] Step 2: Install Homebrew
+✅ Homebrew already installed: Homebrew 4.6.16
+⚠️  Skipping brew update (set FORCE_UPDATE=true to enable)
+[2025-10-15 16:00:07] Reloading profile in current session...
+
+[2025-10-15 16:00:07] Step 3: Install Development Tools
+✅ Xcode Command Line Tools already installed
+✅ Java OpenJDK 17 already installed
+✅ Apache Ant already installed: Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+✅ Groovy already installed: Groovy Version: 5.0.1 JVM: 17.0.16 Vendor: Homebrew OS: Mac OS X
+✅ Gradle already installed: Gradle 9.1.0
+✅ CocoaPods already installed: 1.16.2
+
+[2025-10-15 16:00:09] Step 4: Install Node.js Ecosystem
+✅ Node.js already installed: v24.9.0
+✅ Watchman already installed
+[2025-10-15 16:00:09] Reloading profile in current session...
+✅ Yarn already installed: 1.22.22
+✅ React Native CLI already installed
+✅ ios-deploy already installed
+[2025-10-15 16:00:09] Skipping Capacitor (disabled in config)
+
+[2025-10-15 16:00:09] Step 5: Install Mobile Development Tools
+[2025-10-15 16:00:09] Skipping Flutter (disabled in config)
+✅ Android Studio already installed
+
+[2025-10-15 16:00:09] Step 6: Finalize PATH Configuration
+[2025-10-15 16:00:09] Finalizing system-wide PATH configuration...
+✅ PATH configuration finalized
+
+[2025-10-15 16:00:10] Step 7: Verify Xcode
+✅ Xcode installed: 16.3
+
+[2025-10-15 16:00:10] Step 8: Final Verification
+[2025-10-15 16:00:11] 🔍 Verifying installations...
+
+✅ brew: Homebrew 4.6.16
+✅ java: openjdk version "17.0.16" 2025-07-15
+✅ ant: Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+✅ groovy: Groovy Version: 5.0.1 JVM: 17.0.16 Vendor: Homebrew OS: Mac OS X
+✅ gradle: 
+✅ node: v24.9.0
+✅ npm: 11.6.0
+✅ yarn: 1.22.22
+✅ pod: 1.16.2
+✅ watchman: 2025.09.15.00
+✅ react-native: react-native-cli: 2.0.1
+✅ ios-deploy: 1.12.2
+
+[2025-10-15 16:00:13] Environment Variables:
+JAVA_HOME: /opt/homebrew/opt/openjdk@17
+ANT_HOME: /opt/homebrew/opt/ant/libexec
+GROOVY_HOME: /opt/homebrew/opt/groovy/libexec
+
+
+✅ 🎉 macOS Environment Setup Complete!
+
+📋 Next Steps:
+1. ⚠️  IMPORTANT: Close and reopen your terminal
+2. Verify tools: java -version, ant -version, node -v
+3. Open Android Studio and complete SDK setup
+
+📁 Log file: logs/setup_20251015_155927.log
+📁 Profile backup: /etc/profile.backup.20251015_155927
+

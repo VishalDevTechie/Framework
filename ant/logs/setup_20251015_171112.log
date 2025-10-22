@@ -1,0 +1,38 @@
+[2025-10-15 17:11:12] 🚀 Starting macOS Development Environment Setup
+[2025-10-15 17:11:12] Configuration file: /Users/Shared/Scripts/Framework/config/mac_setup.properties
+[2025-10-15 17:11:12] Log file: logs/setup_20251015_171112.log
+[2025-10-15 17:11:12] Dry run: false
+[2025-10-15 17:11:12] Non-interactive: false
+
+[2025-10-15 17:11:20] Step 1: Clean and prepare /etc/profile
+[2025-10-15 17:11:20] Backing up /etc/profile to /etc/profile.backup.20251015_171112
+[2025-10-15 17:11:20] Cleaning /etc/profile...
+✅ Profile cleaned
+
+[2025-10-15 17:11:20] Step 2: Install Homebrew
+✅ Homebrew already installed: Homebrew 4.6.17
+⚠️  Skipping brew update (set FORCE_UPDATE=true to enable)
+[2025-10-15 17:11:20] Reloading profile in current session...
+
+[2025-10-15 17:11:20] Step 3: Install Development Tools
+✅ Xcode Command Line Tools already installed
+[2025-10-15 17:11:20] ▶️  Installing Java OpenJDK 22
+Warning: No available formula with the name "openjdk@22". Did you mean openjdk, openjdk@21, openjdk@8, openjdk@17 or openjdk@11?
+==> Searching for similarly named formulae and casks...
+==> Formulae
+openjdk
+openjdk@21
+openjdk@8
+openjdk@17
+openjdk@11
+
+To install openjdk, run:
+  brew install openjdk
+
+==> Casks
+openttd
+
+To install openttd, run:
+  brew install --cask openttd
+❌ Error occurred in: Installing Java OpenJDK 22
+[2025-10-15 17:11:22] Exiting setup.

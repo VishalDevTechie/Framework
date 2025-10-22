@@ -1,0 +1,100 @@
+[2025-10-15 17:17:36] 🚀 Starting macOS Development Environment Setup
+[2025-10-15 17:17:36] Configuration file: /Users/Shared/Scripts/Framework/config/mac_setup.properties
+[2025-10-15 17:17:37] Log file: logs/setup_20251015_171736.log
+[2025-10-15 17:17:37] Dry run: false
+[2025-10-15 17:17:37] Non-interactive: false
+
+[2025-10-15 17:17:44] Step 1: Clean and prepare /etc/profile
+[2025-10-15 17:17:44] Backing up /etc/profile to /etc/profile.backup.20251015_171736
+[2025-10-15 17:17:44] Cleaning /etc/profile...
+✅ Profile cleaned
+
+[2025-10-15 17:17:45] Step 2: Install Homebrew
+✅ Homebrew already installed: Homebrew 4.6.17
+⚠️  Skipping brew update (set FORCE_UPDATE=true to enable)
+[2025-10-15 17:17:45] Reloading profile in current session...
+
+[2025-10-15 17:17:45] Step 3: Install Development Tools
+✅ Xcode Command Line Tools already installed
+[2025-10-15 17:17:45] ▶️  Installing Java OpenJDK 21
+==> Fetching downloads for: openjdk@21
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/21/manifests/21.0.8
+==> Fetching openjdk@21
+==> Downloading https://ghcr.io/v2/homebrew/core/openjdk/21/blobs/sha256:865c05515d99ac49635f867517dee4a8356e90aadbdc272f4cee56f22a41ee56
+==> Pouring openjdk@21--21.0.8.arm64_sequoia.bottle.tar.gz
+==> Caveats
+For the system Java wrappers to find this JDK, symlink it with
+  sudo ln -sfn /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-21.jdk
+
+openjdk@21 is keg-only, which means it was not symlinked into /opt/homebrew,
+because this is an alternate version of another formula.
+
+If you need to have openjdk@21 first in your PATH, run:
+  echo 'export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"' >> ~/.profile
+
+For compilers to find openjdk@21 you may need to set:
+  export CPPFLAGS="-I/opt/homebrew/opt/openjdk@21/include"
+==> Summary
+🍺  /opt/homebrew/Cellar/openjdk@21/21.0.8: 600 files, 331.3MB
+==> Running `brew cleanup openjdk@21`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+✅ Done: Installing Java OpenJDK 21
+✅ Java symlink created
+✅ Apache Ant already installed: Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+✅ Groovy already installed: Groovy Version: 5.0.1 JVM: 17.0.16 Vendor: Homebrew OS: Mac OS X
+✅ Gradle already installed: Gradle 9.1.0
+✅ CocoaPods already installed: 1.16.2
+
+[2025-10-15 17:18:15] Step 4: Install Node.js Ecosystem
+✅ Node.js already installed: v24.9.0
+✅ Watchman already installed
+[2025-10-15 17:18:15] Reloading profile in current session...
+✅ Yarn already installed: 1.22.22
+✅ React Native CLI already installed
+✅ ios-deploy already installed
+[2025-10-15 17:18:15] Skipping Capacitor (disabled in config)
+
+[2025-10-15 17:18:15] Step 5: Install Mobile Development Tools
+[2025-10-15 17:18:15] Skipping Flutter (disabled in config)
+✅ Android Studio already installed
+
+[2025-10-15 17:18:15] Step 6: Finalize PATH Configuration
+[2025-10-15 17:18:15] Finalizing system-wide PATH configuration...
+✅ PATH configuration finalized
+
+[2025-10-15 17:18:15] Step 7: Verify Xcode
+✅ Xcode installed: 16.3
+
+[2025-10-15 17:18:15] Step 8: Final Verification
+[2025-10-15 17:18:16] 🔍 Verifying installations...
+
+✅ brew: Homebrew 4.6.17
+✅ java: openjdk version "17.0.16" 2025-07-15
+✅ ant: Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+✅ groovy: Groovy Version: 5.0.1 JVM: 17.0.16 Vendor: Homebrew OS: Mac OS X
+✅ gradle: 
+✅ node: v24.9.0
+✅ npm: 11.6.0
+✅ yarn: 1.22.22
+✅ pod: 1.16.2
+✅ watchman: 2025.09.15.00
+✅ react-native: react-native-cli: 2.0.1
+✅ ios-deploy: 1.12.2
+
+[2025-10-15 17:18:19] Environment Variables:
+JAVA_HOME: /opt/homebrew/opt/openjdk@17
+ANT_HOME: /opt/homebrew/opt/ant/libexec
+GROOVY_HOME: /opt/homebrew/opt/groovy/libexec
+
+
+✅ 🎉 macOS Environment Setup Complete!
+
+📋 Next Steps:
+1. ⚠️  IMPORTANT: Close and reopen your terminal
+2. Verify tools: java -version, ant -version, node -v
+3. Open Android Studio and complete SDK setup
+
+📁 Log file: logs/setup_20251015_171736.log
+📁 Profile backup: /etc/profile.backup.20251015_171736
+

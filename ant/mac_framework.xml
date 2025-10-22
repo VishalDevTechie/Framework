@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="mac_framework" default="setupMacEnvironment" basedir=".">
+    <description>Ant wrapper for macOS environment setup</description>
+    
+    <!-- Define Groovy library path -->
+    <property environment="env"/>
+    <property name="groovy.home" value="${env.GROOVY_HOME}"/>
+    
+    <!-- Define classpath for Groovy -->
+    <path id="groovy.classpath">
+        <fileset dir="${groovy.home}/lib" includes="*.jar"/>
+    </path>
+    
+    <!-- Load Groovy Ant tasks -->
+    <taskdef name="groovy" 
+             classname="org.codehaus.groovy.ant.Groovy"
+             classpathref="groovy.classpath"/>
+    
+    <!-- Load Ant-Contrib tasks (for <if>, <for>, <trycatch>, etc.) -->
+    <taskdef resource="net/sf/antcontrib/antlib.xml">
+        <classpath>
+            <pathelement location="${env.ANT_HOME}/lib/ant-contrib.jar"/>
+        </classpath>
+    </taskdef>
+
+    <!-- Load properties file -->
+    <target name="setupMacEnvironment">
+        <!-- Get properties file path from system property or environment variable -->
+        <property name="props.file" value="${SETUP_PROPS_FILE}" />
+        
+        <!-- Fail if properties file not provided -->
+        <fail message="Properties file not provided. Use -DSETUP_PROPS_FILE=path/to/mac_setup.properties">
+            <condition>
+                <not>
+                    <isset property="SETUP_PROPS_FILE"/>
+                </not>
+            </condition>
+        </fail>
+        
+        <!-- Verify properties file exists -->
+        <fail message="Properties file not found: ${props.file}">
+            <condition>
+                <not>
+                    <available file="${props.file}" type="file"/>
+                </not>
+            </condition>
+        </fail>
+        
+        <echo message="Loading properties from ${props.file}"/>
+        <property file="${props.file}"/>
+        
+        <!-- Create log directory -->
+        <mkdir dir="${LOG_DIR}" />
+        
+        <!-- Run Groovy validation script using groovy task -->
+        <echo message="Running environment validation..."/>
+        
+        <!-- Determine script paths relative to basedir (ant/ directory) -->
+        <property name="project.root" location="${basedir}/.." />
+        <property name="validation.script" location="${project.root}/groovy/validateEnvironment.groovy" />
+        
+        <echo message="Project root: ${project.root}"/>
+        <echo message="Validation script: ${validation.script}"/>
+        
+        <!-- Check if validation script exists -->
+        <available file="${validation.script}" property="validation.script.exists"/>
+        
+        <sequential>
+            <if>
+                <isset property="validation.script.exists"/>
+                <then>
+                    <!-- Execute Groovy validation script -->
+                    <groovy>
+                        <classpath refid="groovy.classpath"/>
+                        <arg value="${props.file}"/>
+                        <![CDATA[
+                            // Load properties
+                            def propsFile = new File(properties['props.file'])
+                            def props = new Properties()
+                            propsFile.withInputStream { props.load(it) }
+                            
+                            // Set up binding for validation script
+                            def binding = new Binding()
+                            binding.setVariable('props', props)
+                            binding.setVariable('env', System.getenv())
+                            binding.setVariable('basedir', properties['project.root'])
+                            binding.setVariable('propsFile', propsFile.absolutePath)
+                            
+                            // Load and execute validation script
+                            def validationScript = new File(properties['validation.script'])
+                            def shell = new GroovyShell(this.class.classLoader, binding)
+                            shell.evaluate(validationScript)
+                        ]]>
+                    </groovy>
+                </then>
+                <else>
+                    <echo message="WARNING: Validation script not found at ${validation.script}"/>
+                    <echo message="Skipping validation step"/>
+                </else>
+            </if>
+        </sequential>
+        
+        <!-- Execute bash installer -->
+        <echo message="Executing macOS environment setup script..."/>
+        
+        <!-- Determine script path relative to project root -->
+        <property name="setup.script" location="${project.root}/scripts/setup_mac_env.sh" />
+        
+        <echo message="Setup script: ${setup.script}"/>
+        
+        <!-- Verify setup script exists -->
+        <available file="${setup.script}" property="setup.script.exists"/>
+        
+        <fail message="Setup script not found: ${setup.script}">
+            <condition>
+                <not>
+                    <isset property="setup.script.exists"/>
+                </not>
+            </condition>
+        </fail>
+        
+        <exec executable="/bin/bash" failonerror="true" outputproperty="setup.output">
+            <arg value="${setup.script}" />
+            <arg value="${props.file}" />
+            <env key="DRY_RUN" value="${DRY_RUN}" />
+            <env key="NONINTERACTIVE" value="${NONINTERACTIVE}" />
+            <env key="LOG_DIR" value="${LOG_DIR}" />
+        </exec>
+        
+        <echo message="${setup.output}"/>
+        <echo message="Setup completed! Check logs in ${LOG_DIR}"/>
+    </target>
+</project>
